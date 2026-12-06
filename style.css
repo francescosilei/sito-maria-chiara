@@ -248,3 +248,5 @@ main ul:not([class]) li { margin-bottom: .4rem; font-size: 1.15rem; }
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 /* Le animazioni che entrano di lato non devono creare uno scorrimento orizzontale su telefono */
 html, body { overflow-x: clip; }
+/* Dietro la foto di Chiara: lo stesso grigio della parete della foto, cosi la foto sale dal basso senza stacchi */
+.foto-ritratto { background: #c3baba; }
