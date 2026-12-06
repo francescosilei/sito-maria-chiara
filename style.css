@@ -250,3 +250,11 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 html, body { overflow-x: clip; }
 /* Dietro la foto di Chiara: lo stesso grigio della parete della foto, cosi la foto sale dal basso senza stacchi */
 .foto-ritratto { background: #c3baba; }
+
+/* Articolo: elenchi, sottotitoli e citazione */
+.articolo .elenco { font-family: var(--serif); font-size: 1.2rem; line-height: 1.75; padding-left: 1.6rem; margin: 1rem 0 1.5rem; }
+.articolo .elenco li { margin-bottom: .4rem; }
+.articolo h3 { font-size: 1.25rem; margin-top: 1.8em; }
+.articolo .fonti h3 { margin-top: 0; }
+.citazione { margin: 2.5rem 0; padding: .5rem 0 .5rem 1.5rem; border-left: 4px solid var(--ocra); }
+.citazione p { font-style: italic; }
