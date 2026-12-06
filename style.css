@@ -246,3 +246,5 @@ main ul:not([class]) li { margin-bottom: .4rem; font-size: 1.15rem; }
 
 /* Su telefono l'indirizzo email lungo va a capo invece di allargare la pagina */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* Le animazioni che entrano di lato non devono creare uno scorrimento orizzontale su telefono */
+html, body { overflow-x: clip; }
