@@ -69,3 +69,20 @@ setTimeout(function () {
     if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visto");
   });
 }, 2500);
+
+/* carosello foto */
+(function () {
+  document.querySelectorAll('.carosello').forEach(function (c) {
+    var pista = c.querySelector('.pista'), conta = c.querySelector('.conta');
+    var n = pista.children.length;
+    function indice() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+    function vai(i) { i = (i + n) % n; pista.scrollTo({ left: i * pista.clientWidth }); }
+    c.querySelector('.prec').addEventListener('click', function () { vai(indice() - 1); });
+    c.querySelector('.succ').addEventListener('click', function () { vai(indice() + 1); });
+    pista.addEventListener('scroll', function () { conta.textContent = (indice() + 1) + ' / ' + n; });
+    pista.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); vai(indice() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); vai(indice() - 1); }
+    });
+  });
+})();
