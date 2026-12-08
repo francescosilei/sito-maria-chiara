@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /statistiche.html
 
 Sitemap: https://mariachiara-diorio-psicologa.netlify.app/sitemap.xml

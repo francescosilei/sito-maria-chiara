@@ -1,4 +1,4 @@
-// Bozza v2: porte che si aprono e respiro guidato. Nessun dato raccolto, nessun cookie.
+// Porte che si aprono, respiro guidato e contatore visite anonimo. Nessun cookie.
 document.documentElement.classList.add("js");
 
 // Porte: una aperta alla volta, il percorso compare sotto
@@ -85,4 +85,18 @@ setTimeout(function () {
       if (e.key === 'ArrowLeft') { e.preventDefault(); vai(indice() - 1); }
     });
   });
+})();
+
+// Contatore visite anonimo: conta solo la pagina vista, senza cookie e senza dati personali.
+// Chi apre il sito con #non-contarmi alla fine dell'indirizzo non viene piu' contato su quel browser.
+(function () {
+  try {
+    if (location.hash === "#non-contarmi") localStorage.setItem("nonContare", "1");
+    if (location.hash === "#contami") localStorage.removeItem("nonContare");
+    if (localStorage.getItem("nonContare") || navigator.webdriver || document.body.hasAttribute("data-non-contare")) return;
+    var interna = document.referrer && document.referrer.indexOf(location.origin + "/") === 0;
+    var dati = JSON.stringify({ p: location.pathname, n: interna ? 0 : 1 });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/visite", new Blob([dati], { type: "text/plain" }));
+    else fetch("/api/visite", { method: "POST", body: dati, keepalive: true });
+  } catch (e) {}
 })();

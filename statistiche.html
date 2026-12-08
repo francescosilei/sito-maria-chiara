@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiche visite</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.stat { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+.riquadri { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.riquadro { background: var(--bianco); border: 1px solid var(--riga); border-radius: 6px; padding: 1rem 1.2rem; }
+.riquadro b { display: block; font: 400 2.2rem/1.1 var(--serif); }
+.riquadro span { color: var(--tenue); font-size: .95rem; }
+.stat table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+.stat th, .stat td { text-align: left; padding: .45rem .3rem; border-bottom: 1px solid var(--riga); }
+.stat td.n, .stat th.n { text-align: right; }
+.avviso { background: var(--luce); border-radius: 6px; padding: .8rem 1rem; }
+</style>
+</head>
+<body data-non-contare>
+<main class="stat">
+  <p><a href="index.html">Torna al sito</a></p>
+  <h1>Statistiche visite</h1>
+  <p class="avviso" id="escluso">Da questo browser le tue visite al sito non vengono contate.</p>
+  <div id="contenuto"><p>Caricamento...</p></div>
+  <p style="color:var(--tenue);font-size:.95rem">Una visita è l'arrivo di una persona sul sito da fuori (da Google, da Facebook, da un link). Le pagine viste contano ogni pagina aperta. I numeri sono anonimi: non vengono salvati indirizzi IP, cookie o altri dati personali.</p>
+</main>
+<script>
+(function () {
+  try { localStorage.setItem("nonContare", "1"); } catch (e) { document.getElementById("escluso").textContent = "Attenzione: questo browser non permette di escludere le tue visite."; }
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/);
+  var box = document.getElementById("contenuto");
+  if (!m) { box.innerHTML = "<p>Per vedere i numeri apri il link completo che ti ho dato, quello che finisce con #k=...</p>"; return; }
+  fetch("/api/visite?k=" + m[1], { cache: "no-store" }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (d) {
+    function giorno(offset) { var t = new Date(Date.now() - offset * 864e5); return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(t); }
+    function somma(nGiorni) {
+      var v = 0, p = 0, per = {};
+      Object.keys(d).forEach(function (g) {
+        if (nGiorni && g < giorno(nGiorni - 1)) return;
+        v += d[g].visite; p += d[g].pagine;
+        Object.keys(d[g].per).forEach(function (k) { per[k] = (per[k] || 0) + d[g].per[k]; });
+      });
+      return { v: v, p: p, per: per };
+    }
+    var oggi = d[giorno(0)] || { visite: 0, pagine: 0 };
+    var s7 = somma(7), s30 = somma(30), tot = somma(0);
+    function riq(n, t) { return '<div class="riquadro"><b>' + n + '</b><span>' + t + '</span></div>'; }
+    var h = '<div class="riquadri">' + riq(oggi.visite, "visite oggi") + riq(s7.v, "visite negli ultimi 7 giorni") + riq(s30.v, "visite negli ultimi 30 giorni") + riq(tot.v, "visite in totale") + '</div>';
+    h += '<p>Pagine viste: oggi ' + oggi.pagine + ', ultimi 7 giorni ' + s7.p + ', ultimi 30 giorni ' + s30.p + ', in totale ' + tot.p + '.</p>';
+    h += '<h2>Ultimi 14 giorni</h2><table><tr><th>Giorno</th><th class="n">Visite</th><th class="n">Pagine viste</th></tr>';
+    for (var i = 0; i < 14; i++) { var g = giorno(i), x = d[g] || { visite: 0, pagine: 0 }; h += '<tr><td>' + g.split("-").reverse().join("/") + '</td><td class="n">' + x.visite + '</td><td class="n">' + x.pagine + '</td></tr>'; }
+    h += '</table><h2>Pagine più viste (ultimi 30 giorni)</h2><table><tr><th>Pagina</th><th class="n">Viste</th></tr>';
+    Object.keys(s30.per).sort(function (a, b) { return s30.per[b] - s30.per[a]; }).forEach(function (k) { h += '<tr><td>' + k.replace(/^\//, "").replace(/\.html$/, "") + '</td><td class="n">' + s30.per[k] + '</td></tr>'; });
+    h += '</table>';
+    box.innerHTML = h;
+  }).catch(function () { box.innerHTML = "<p>Non riesco a leggere i numeri. Controlla di aver aperto il link completo.</p>"; });
+})();
+</script>
+</body>
+</html>
