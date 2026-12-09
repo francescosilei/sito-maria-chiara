@@ -269,3 +269,28 @@ html, body { overflow-x: clip; }
   .appunti li { grid-template-columns: 1fr; }
   .appunti .miniatura img { max-width: 26rem; }
 }
+
+/* Home: Un momento per te (fascia chiara con l'edera dell'app) */
+.momento { background: linear-gradient(100deg, #f8efd6 0, #f3ecd9 45%, var(--nebbia) 100%); padding: 4.5rem 0 5rem; }
+.occhiello { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pino-2); font-weight: 600; margin: 0 0 .5rem; }
+.momento-titolo { font-size: clamp(2.1rem, 4vw, 3rem); margin: 0 0 1.2rem; }
+.momento-titolo img { display: inline-block; width: 1.25em; height: auto; vertical-align: middle; margin: -.2em 0 0 .35em; animation: edera-respiro 8s ease-in-out infinite; }
+@keyframes edera-respiro { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.05); } }
+.momento-testo { max-width: none; font-size: 1.12rem; line-height: 1.6; margin: 0 0 .7rem; }
+.riga-domande { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1.1rem 0 1.4rem; }
+.riga-domande .chip { background: rgba(255,255,255,.75); border: 1px solid var(--riga); border-radius: 999px; padding: .35rem .85rem; font-size: .92rem; }
+.riga-domande b { color: var(--pino-2); margin-right: .25rem; }
+.riga-domande .seguito { font-size: .95rem; color: var(--tenue); margin-left: .3rem; }
+.riga-azione { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.riga-azione .nota { font-size: .9rem; color: var(--tenue); margin: 0; max-width: 34rem; }
+.strumenti { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin: 2.2rem 0 0; padding: 0; list-style: none; }
+.strumenti li { background: rgba(255,255,255,.78); border-radius: 8px; padding: .85rem 1rem; border-top: 3px solid var(--c); }
+.strumenti strong { display: block; font: 400 1.05rem/1.2 var(--serif); margin-bottom: .25rem; }
+.strumenti span { display: block; font-size: .88rem; color: var(--tenue); line-height: 1.4; }
+.strumenti em { display: block; font-style: normal; font-size: .8rem; color: var(--pino-2); margin-top: .4rem; font-weight: 600; }
+@media (max-width: 820px) {
+  .momento { padding: 3rem 0 3.5rem; }
+  .strumenti { grid-template-columns: 1fr 1fr; }
+  .strumenti li:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .momento-titolo img { animation: none; } }
