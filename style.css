@@ -101,7 +101,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* Riquadri foto */
 .foto { background: repeating-linear-gradient(135deg, #dfe7e2 0 14px, #e8eee9 14px 28px); color: var(--pino); display: flex; align-items: flex-end; padding: 1rem; font-size: .9rem; min-height: 220px; }
 .foto span { background: var(--bianco); padding: .3rem .6rem; border-radius: 4px; }
-.foto-arco { aspect-ratio: 4 / 5; border-radius: 999px 999px 6px 6px; }
+.foto-arco { aspect-ratio: 4 / 5; border-radius: 6px; }
 .foto-larga { aspect-ratio: 16 / 10; border-radius: 6px; }
 
 /* Il primo colloquio: linea del tempo (è una sequenza vera) */
